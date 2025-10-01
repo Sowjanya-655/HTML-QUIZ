@@ -122,7 +122,7 @@ export function QuizClient({ questions }: { questions: Question[] }) {
         <div className="flex min-h-screen items-center justify-center p-4">
             <Card className="w-full max-w-lg text-center shadow-lg">
                 <CardHeader>
-                    <CardTitle className="text-2xl">Instructions</CardTitle>
+                    <CardTitle>Instructions</CardTitle>
                     <CardDescription>Read carefully before you begin.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4 text-left">
@@ -166,7 +166,7 @@ export function QuizClient({ questions }: { questions: Question[] }) {
 
                 <Card className="shadow-lg transition-all duration-300 animate-in fade-in" key={currentQuestion.id}>
                     <CardHeader>
-                        <CardTitle className="text-xl leading-relaxed font-headline">
+                        <CardTitle>
                         {currentQuestion.question}
                         </CardTitle>
                     </CardHeader>

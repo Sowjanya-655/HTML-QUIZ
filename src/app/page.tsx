@@ -44,7 +44,7 @@ export default function Home() {
         <Logo />
         <Card className="w-full shadow-lg">
           <CardHeader className="text-center">
-            <h2 className="text-xl font-semibold">Welcome to the Quiz</h2>
+            <h2 className="text-xl font-semibold">Welcome to the HTML Quiz</h2>
             <p className="text-muted-foreground">Please enter your name to begin.</p>
           </CardHeader>
           <CardContent>

@@ -1,6 +1,5 @@
 import type { QuizResult } from "@/lib/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Logo } from "@/components/quiz/logo";
 import { Award } from "lucide-react";
 import { format } from "date-fns";
 
@@ -15,7 +14,7 @@ export function Certificate({ result }: { result: QuizResult }) {
                         <Award className="h-20 w-20 text-yellow-500" strokeWidth={1.5} />
                     </div>
                     <CardTitle className="text-5xl font-bold tracking-wider text-primary">
-                        Certificate of Completion
+                        Certificate of Achievement
                     </CardTitle>
                     <CardDescription className="text-lg">
                         This certificate is proudly presented to
@@ -27,11 +26,14 @@ export function Certificate({ result }: { result: QuizResult }) {
                         <div className="w-1/2 h-px bg-primary/50 mx-auto my-4"></div>
                     </div>
                     <p className="text-lg text-muted-foreground z-10">
-                        for successfully completing the QuizMaster Pro assessment on <br />
+                        for successfully completing the HTML Quiz on <br />
                         <span className="font-semibold">{format(new Date(result.date), "MMMM do, yyyy")}</span> with a score of <span className="font-semibold text-primary">{percentage}%</span>.
                     </p>
                     <div className="flex justify-center pt-4 z-10">
-                        <Logo />
+                        <div className="flex items-center gap-2">
+                            <p className="text-sm text-muted-foreground">Provided by</p>
+                            <p className="font-bold text-lg text-primary">Kalam Dream Labs</p>
+                        </div>
                     </div>
                 </CardContent>
             </Card>

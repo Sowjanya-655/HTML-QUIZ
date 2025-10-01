@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Download, LayoutDashboard, RotateCw } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Certificate } from "@/components/quiz/certificate";
+import html2canvas from "html2canvas";
 
 function LoadingResults() {
   return (
@@ -46,7 +47,6 @@ export default function ResultsPage() {
 
   const downloadCertificate = async () => {
     if (!certificateRef.current || !result) return;
-    const html2canvas = (await import('html2canvas')).default;
     const canvas = await html2canvas(certificateRef.current, { scale: 2 });
     const dataUrl = canvas.toDataURL('image/png');
     const downloadAnchorNode = document.createElement("a");
@@ -89,7 +89,7 @@ export default function ResultsPage() {
                 </p>
               </header>
 
-              <div className="hidden">
+              <div className="absolute -z-10 -left-[9999px]">
                 <div ref={certificateRef}>
                     <Certificate result={result} />
                 </div>

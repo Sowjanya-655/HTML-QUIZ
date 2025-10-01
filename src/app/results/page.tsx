@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import type { QuizResult } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { ResultsDetails } from "@/components/quiz/results-details";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Download, LayoutDashboard, RotateCw } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Certificate } from "@/components/quiz/certificate";
 
 function LoadingResults() {
   return (
@@ -28,6 +29,7 @@ export default function ResultsPage() {
   const router = useRouter();
   const [result, setResult] = useState<QuizResult | null>(null);
   const [loading, setLoading] = useState(true);
+  const certificateRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -42,16 +44,16 @@ export default function ResultsPage() {
     }
   }, []);
 
-  const downloadResults = () => {
-    if (!result) return;
-    const dataStr =
-      "data:text/json;charset=utf-8," +
-      encodeURIComponent(JSON.stringify(result, null, 2));
+  const downloadCertificate = async () => {
+    if (!certificateRef.current || !result) return;
+    const html2canvas = (await import('html2canvas')).default;
+    const canvas = await html2canvas(certificateRef.current, { scale: 2 });
+    const dataUrl = canvas.toDataURL('image/png');
     const downloadAnchorNode = document.createElement("a");
-    downloadAnchorNode.setAttribute("href", dataStr);
+    downloadAnchorNode.setAttribute("href", dataUrl);
     downloadAnchorNode.setAttribute(
       "download",
-      `quiz_results_${result.studentName.replace(/\s+/g, '_')}_${result.id}.json`
+      `QuizMaster_Certificate_${result.studentName.replace(/\s+/g, '_')}.png`
     );
     document.body.appendChild(downloadAnchorNode);
     downloadAnchorNode.click();
@@ -69,7 +71,7 @@ export default function ResultsPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 bg-background/80 backdrop-blur-sm border-b p-4 z-10">
-        <div className="max-w-4xl mx-auto flex justify-between items-center">
+        <div className="max-w-6xl mx-auto flex justify-between items-center">
             <Logo />
         </div>
       </header>
@@ -87,11 +89,17 @@ export default function ResultsPage() {
                 </p>
               </header>
 
+              <div className="hidden">
+                <div ref={certificateRef}>
+                    <Certificate result={result} />
+                </div>
+              </div>
+              
               <ResultsDetails result={result} />
 
               <div className="flex flex-wrap gap-4 items-center justify-center">
                 <Button onClick={handleRetry}><RotateCw /> Try Again</Button>
-                <Button onClick={downloadResults} variant="outline"><Download /> Download Results</Button>
+                <Button onClick={downloadCertificate} variant="outline"><Download /> Download Certificate</Button>
                 <Button onClick={() => router.push('/dashboard')} variant="secondary"><LayoutDashboard /> Teacher Dashboard</Button>
               </div>
             </div>
